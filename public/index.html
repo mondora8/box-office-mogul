@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Box-office mogul</title>
+<meta name="claude:search" content="A single-player film studio strategy game. Draft a slate of fictional films, set release dates, bid on rivals' films and fight seven computer studios over ten box-office weeks, alone or in online leagues with friends. Red velvet cinema look with illustrated movie posters. Also known as Film Festival and Box-Office Mogul; similar to fantasy football or a movie tycoon game.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Limelight&family=Figtree:wght@400;600;800&display=swap">
+<style>
+:root{--velvet:#7d0c22;--deep:#45040f;--blush:#ffe9e4;--paper:#fffaf8;--ink:#2b0710;--mut:#7a4a52;--teal:#007f79;--mint:#8ff0df;--line:#efcdc6}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--blush);color:var(--ink);font:16px/1.5 Figtree,system-ui,sans-serif;overflow-x:clip;color-scheme:light;padding-bottom:96px}
+h1,h2,h3,p{margin:0}h1,h2,.num{font-family:Limelight,Georgia,serif;font-weight:400;line-height:1.08}
+h2{font-size:28px}h3{font-size:17px;line-height:1.25}
+.in{max-width:1240px;margin:auto;padding-inline:max(16px,3vw)}
+button,select,input{font:inherit;font-size:16px;min-height:44px;border-radius:8px;border:1.5px solid var(--ink);background:var(--paper);color:var(--ink);padding:6px 12px;max-width:100%}
+button{font-weight:800;cursor:pointer}button:hover{background:#ffdcd4}button:disabled{opacity:.45;cursor:default}
+button.go{background:var(--teal);color:#fff;border-color:var(--teal)}button.go:hover{background:#00625d}
+button.on{background:var(--ink);color:#fff}
+:focus-visible{outline:3px solid #00b3a8;outline-offset:2px}
+header{background:var(--deep);color:#fff;position:sticky;top:0;z-index:5}
+header .in{display:flex;flex-wrap:wrap;gap:4px 22px;align-items:center;padding-block:8px}
+header b{font:20px Limelight,Georgia,serif;margin-right:auto}
+header span{font-size:14px;color:#ffd0c8}header span i{font-style:normal;font-weight:800;color:#fff;font-size:17px;margin-left:5px}
+header button{background:none;color:#fff;border-color:#b5606d;font-size:14px}header button:hover{background:var(--velvet)}
+.stage{position:relative;background:var(--velvet);overflow:hidden}
+.stage::before,.stage::after{content:"";position:absolute;inset-block:0;width:max(9vw,26px);background:repeating-linear-gradient(90deg,#5b0616 0 9px,#a81833 16px 22px,#7d0c22 30px 36px);z-index:2;box-shadow:0 0 22px #2b020a}
+.stage::before{left:0;border-bottom-right-radius:60% 30%;transform-origin:left}.stage::after{right:0;border-bottom-left-radius:60% 30%;transform-origin:right}
+.open::before,.open::after{animation:part 1.1s ease-out}@keyframes part{from{transform:scaleX(6)}}
+.screen{position:relative;max-width:980px;margin:auto;width:calc(100% - max(18vw,52px) - 20px);padding:clamp(18px,3vw,36px) clamp(12px,3vw,36px);margin-block:22px;background:var(--paper);border-radius:6px;outline:9px dotted #ffd9a8;outline-offset:4px}
+.val{background:linear-gradient(#a81833,#5b0616);height:16px;border-bottom:4px solid #e9a77f}
+section{padding-block:26px 4px}
+.note{color:var(--mut);font-size:15px;max-width:68ch}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));gap:14px;margin-top:14px}
+.film{background:var(--paper);border-radius:10px;padding:12px;display:grid;grid-template-columns:92px minmax(0,1fr);gap:4px 14px;align-content:start}
+.film>svg{width:92px;grid-row:span 9}.film p{font-size:14px;color:var(--mut)}.film strong{color:var(--ink)}
+.film .ctl{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}.film label{font-size:14px;display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.ctl select{flex:1 1 130px}.ctl input[type=number]{width:104px}
+input[type=checkbox]{width:22px;height:22px;min-height:0;accent-color:var(--teal)}
+svg.po{display:block;border-radius:4px;box-shadow:0 3px 0 #0003;height:auto}
+.bar{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.foot{position:fixed;inset:auto 0 0;background:var(--deep);color:#fff;z-index:6}.foot .in{display:flex;gap:14px;align-items:center;justify-content:space-between;padding-block:10px}
+.foot p{font-size:14px}.foot button{flex:none}
+.duel{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:14px;align-items:center;text-align:center;margin-top:16px}
+.duel svg{width:min(100%,150px);margin:0 auto 8px}.duel .num{font-size:clamp(26px,5vw,46px)}.duel .vs{font:24px Limelight,serif;color:var(--velvet)}
+.ev{background:var(--mint);padding:12px 16px;border-radius:6px;margin-top:14px}.ev b{font-size:18px}
+table{border-collapse:collapse;width:100%;margin-top:12px;background:var(--paper);border-radius:10px;overflow:hidden}
+td,th{padding:9px 10px;text-align:right;font-size:15px;border-top:1px solid var(--line);font-variant-numeric:tabular-nums}th{font-size:14px;color:var(--mut);border:0}
+td:first-child,th:first-child{text-align:left}tr.me{background:#c9f6ee;font-weight:800}
+.dot{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:7px}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:10px 28px;align-items:start}
+ul{padding-left:20px;margin:10px 0}li{margin-bottom:6px}
+#toast{position:fixed;left:50%;bottom:86px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:12px 18px;border-radius:8px;z-index:9;width:max-content;max-width:90vw}#toast:empty{display:none}
+dialog{border:0;border-radius:12px;padding:24px;max-width:680px;width:calc(100% - 32px);background:var(--paper);color:var(--ink)}dialog::backdrop{background:#2b0710b0}
+canvas{width:100%;max-width:400px;display:block;border-radius:8px;margin-top:14px}
+.hero{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:26px;align-items:center}.hero h1{font-size:clamp(36px,6vw,52px)}
+.fan{display:flex;justify-content:center;padding:14px 0}.fan svg{width:36%;margin-inline:-4%}.fan svg:first-child{transform:rotate(-9deg) translateY(10px)}.fan svg:last-child{transform:rotate(9deg) translateY(10px)}.fan svg:nth-child(2){z-index:1}
+.field{display:grid;gap:4px;margin-top:12px;font-weight:600}
+.slate{display:flex;gap:8px;overflow-x:auto;margin-top:14px;padding-bottom:6px}.slate svg{width:74px;flex:none}
+.up{color:var(--teal);font-weight:800}.dn{color:#b3122d;font-weight:800}
+#net .in{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center;padding-block:8px;font-size:15px}#net:not(:empty){background:#ffc9bf}#net button{min-height:38px;padding:2px 10px;font-size:14px}#net .r{margin-left:auto;display:flex;gap:6px}
+.seat{white-space:nowrap}.seat.y{color:var(--teal);font-weight:800}
+.code{font:clamp(44px,9vw,80px)/1.1 Limelight,Georgia,serif;letter-spacing:.06em}
+.row{display:flex;gap:10px;align-items:center;justify-content:space-between;background:var(--paper);border-radius:10px;padding:10px 14px;margin-top:8px;flex-wrap:wrap}
+.panel{background:var(--paper);border-radius:10px;padding:18px}[inert]{opacity:.6}
+ol.wish{padding:0;margin:12px 0;list-style:none;display:grid;gap:6px}ol.wish li{display:flex;gap:8px;align-items:center;margin:0;background:var(--blush);padding:4px 8px;border-radius:8px}ol.wish span{flex:1}ol.wish button{min-width:44px;padding:4px}
+@media(max-width:600px){header .in{position:relative}header b{width:100%;line-height:36px}header .acts{position:absolute;right:16px;top:6px}header .acts button{min-height:36px;padding:2px 10px}header .in{gap:2px 14px}header span{font-size:13px}header span i{font-size:15px}.duel{gap:6px}.stage::before,.stage::after{width:20px}.screen{width:calc(100% - 62px)}}
+@media(prefers-reduced-motion:reduce){.open::before,.open::after{animation:none}}
+</style></head><body>
+<header id="top"></header><div id="net"></div><main id="app"><p class="in" style="padding-top:40px">Opening the theater…</p></main><div id="foot"></div><div id="toast" role="status"></div>
+<dialog id="rules"><h2>How to play</h2>
+<p class="note" style="margin-top:10px">Finish ten weeks with the highest Net Worth of eight studios. Coins are play money only. In an online league, drafts use a secret wishlist: your top available film is taken each time your turn comes, keeping 1.2M back for costs. A bid for another person's film holds your money until they answer the following step.</p>
+<ul><li><b>Draft</b> up to 8 films from 10M DC. Blockbusters bring steady cash, Indies win awards, and a Sleeper that scores 80+ opens 2.5 times bigger.</li>
+<li><b>Trade</b> each week: bid on new films, protect two of yours, and make one sealed bid for a rival's film.</li>
+<li><b>Plan</b> releases. Dates are public two weeks ahead and cannot move once public. Critic scores stay hidden until opening night.</li>
+<li><b>Blitz</b> doubles one opening weekend, but the film then falls faster in week 2. You get three, and each costs more than the last.</li>
+<li><b>Counter-program</b> for 150K: open a film in the rival genre the same week and siphon 20% of the target's opening. You keep 60% of it. It backfires if your film scores 15 or more points lower.</li>
+<li><b>Rival genres:</b> Action and Sci-Fi, Horror and Thriller, Comedy and Romance, Drama and Documentary, Animation and Musical.</li>
+<li><b>Duels</b> pay 200K a week. Score is theatrical gross divided by 10,000, plus your best critic score in theaters.</li>
+<li><b>Crowded genres</b> hurt. Being the only film of its genre in three weeks adds 5%. With two or more others, each one after the first costs 8%.</li>
+<li><b>Films run</b> four weeks in theaters, then four on streaming at 8% of their theatrical total each week. Running films do not need a slot once they reach streaming.</li>
+<li><b>Awards</b> need release by week 8 and a critic score of 70+. Later releases carry more buzz.</li>
+<li><b>At the end</b>, unfinished runs count at half their projected income and unreleased films count for nothing.</li></ul>
+<button id="closeR" class="go">Back to the studio</button></dialog>
+<dialog id="quit"><h2>Leave this league?</h2><p class="note" style="margin:10px 0 16px">Once the season has started, a computer takes over your studio and you cannot come back to it.</p><div class="bar"><button data-a="leave" class="go">Leave the league</button><button id="noQ">Stay</button></div></dialog>
+<dialog id="fresh"><h2>Start a new season?</h2><p class="note" style="margin:10px 0 16px">Your current season will be lost.</p><div class="bar"><button id="yesN" class="go">Start over</button><button id="noN">Keep playing</button></div></dialog>
+<script src="engine.js"></script>
+<script>{
+const M=window.Mogul,$=s=>document.querySelector(s),KEY='box-office-mogul-1',F=M.fmt;
+const mem={};let S=null,flt={k:'',g:'',s:'P'},dl=null,animate=false,net=null,solo=null;
+const ph=()=>net&&S&&S.res&&S.res.w>(seen()[net.key+net.view.season]||0)?'results':S.phase;
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+/* ---- posters: one illustrated scene per genre ---- */
+const PAL=[['#ffb347','#e4401b','#5a1020'],['#8be0e8','#3d4fa8','#1c1746'],['#b9c49a','#4d5b47','#161d18'],['#e7d9c4','#9c3a3a','#2c1a22'],['#ffe066','#ff8a5c','#7a2048'],['#ffd3dc','#f0708c','#7c1f46'],['#d8cfc4','#8a7f8d','#2f2a3a'],['#bfe6f2','#4f9db0','#14414a'],['#aef0d0','#47b8e0','#3b2a7a'],['#f6a6d8','#a0329a','#36104e']];
+const ART=[
+ (a,b,c)=>`<path d="M60 20l9 28 24-18-10 28 30-2-26 16 26 14-30 0 10 26-24-16-9 28-9-28-24 16 10-26-30 0 26-14-26-16 30 2-10-28 24 18z" fill="#fff3c4"/><circle cx="60" cy="72" r="22" fill="${a}"/><path d="M18 118l8-16h18l8-9h26l12 11h14l5 14z" fill="${c}"/><path d="M50 101l5-5h18l8 7z" fill="#ffd9a8"/><circle cx="36" cy="119" r="8" fill="#1a0a10"/><circle cx="91" cy="119" r="8" fill="#1a0a10"/><circle cx="36" cy="119" r="3" fill="#ddd"/><circle cx="91" cy="119" r="3" fill="#ddd"/>`,
+ (a,b,c)=>`<circle cx="82" cy="44" r="26" fill="${a}"/><path d="M82 18a26 26 0 0 1 0 52 34 34 0 0 0 0-52" fill="#3d4fa855"/><ellipse cx="82" cy="46" rx="42" ry="7" fill="none" stroke="#ffd1a6" stroke-width="3" transform="rotate(-18 82 46)"/><path d="M40 42c14 16 14 38 10 54H30c-4-16-4-38 10-54z" fill="#fff"/><path d="M40 42c14 16 14 38 10 54H40z" fill="#c9d3f0"/><circle cx="40" cy="68" r="6" fill="${b}"/><path d="M30 84l-10 18 12-6zM50 84l10 18-12-6z" fill="#ff6a5c"/><path d="M33 97h14l-7 24z" fill="#ffc15c"/><circle cx="18" cy="24" r="1.5" fill="#fff"/><circle cx="58" cy="16" r="1.5" fill="#fff"/><circle cx="104" cy="92" r="2" fill="#fff"/><circle cx="74" cy="104" r="1.5" fill="#fff"/>`,
+ (a,b,c)=>`<circle cx="80" cy="42" r="24" fill="#f3f0cf"/><path d="M0 110q40-22 120-6v30H0z" fill="#2c3a2f"/><path d="M34 112V66l22-22 22 22v46z" fill="${c}"/><path d="M70 60V34h10v36z" fill="${c}"/><rect x="42" y="72" width="10" height="13" fill="#ffd34d"/><rect x="61" y="72" width="10" height="13" fill="#ffd34d"/><path d="M50 112V96q6-8 12 0v16z" fill="#a8241f"/><path d="M12 116V72m0 16L2 76m10 20l12-14" stroke="${c}" stroke-width="4" fill="none"/><path d="M96 26q5-6 8 0 4-6 9 0-5-1-8 5-4-6-9-5" fill="${c}"/>`,
+ (a,b,c)=>`<path d="M0 0h120L70 130H50z" fill="${b}"/><circle cx="60" cy="52" r="27" fill="${c}"/><path d="M50 70h20l9 48H41z" fill="${c}"/><path d="M38 52q22-20 44 0-22 20-44 0z" fill="#fff6e6"/><circle cx="60" cy="52" r="9" fill="#c62f2f"/><circle cx="60" cy="52" r="4" fill="#160a10"/><circle cx="63" cy="49" r="2" fill="#fff"/>`,
+ (a,b,c)=>`<circle cx="60" cy="68" r="38" fill="#fff"/><path d="M60 30a38 38 0 0 1 0 76 52 52 0 0 0 0-76" fill="#ffd9c4"/><circle cx="46" cy="60" r="10" fill="none" stroke="${c}" stroke-width="5"/><circle cx="76" cy="60" r="10" fill="none" stroke="${c}" stroke-width="5"/><path d="M56 60h10" stroke="${c}" stroke-width="5"/><circle cx="61" cy="72" r="8" fill="#ff4d4d"/><path d="M38 82q10-9 23 0 13-9 23 0-11 8-23 3-12 5-23-3" fill="${c}"/><path d="M34 34l20-22 24 20z" fill="#1fb6a6"/><circle cx="54" cy="12" r="5" fill="#fff"/>`,
+ (a,b,c)=>`<circle cx="60" cy="56" r="40" fill="#fff4e0"/><path d="M0 104q30-12 60 0t60 0v30H0z" fill="${b}"/><path d="M38 112q2-34 8-36 8 0 9 36z" fill="${c}"/><circle cx="47" cy="68" r="8" fill="#5c2b25"/><path d="M60 112q-4-36 10-38 12 2 16 38z" fill="#fff"/><circle cx="71" cy="66" r="8" fill="#c26a3c"/><path d="M59 46c-16-12-10-24-1-16 9-8 16 4 1 16z" fill="#e0264f"/>`,
+ (a,b,c)=>`<path d="M78 18L30 122h84z" fill="#fff2cf" opacity=".75"/><path d="M78 20h-10V10h22v10zM88 10V122h-5V16z" fill="${c}"/><ellipse cx="72" cy="120" rx="44" ry="6" fill="#4a4358"/><path d="M56 118l3-34q7-8 14 0l3 34z" fill="${c}"/><circle cx="66" cy="74" r="7" fill="#e5b193"/><path d="M57 72q9-12 18 0z" fill="#8c2f39"/><path d="M12 20v20M28 34v20M16 66v20M40 12v16M104 50v20M108 86v20" stroke="#fff" stroke-width="2" opacity=".7"/>`,
+ (a,b,c)=>`<circle cx="92" cy="30" r="12" fill="#ffe9a8"/><path d="M-4 112L38 36l42 76z" fill="${b}"/><path d="M38 36l42 76H46z" fill="#2f7385"/><path d="M38 36l13 24-9-4-6 8-6-7-6 3z" fill="#fff"/><path d="M50 112l32-52 44 52z" fill="${c}"/><path d="M82 60l9 12-9 3-8-2z" fill="#fff"/><path d="M52 122l10-22 10 22M62 100V90" stroke="#1a0f14" stroke-width="3" fill="none"/><rect x="50" y="78" width="22" height="14" rx="2" fill="#1a0f14"/><path d="M72 82l9-4v13l-9-4z" fill="#1a0f14"/><circle cx="57" cy="74" r="5" fill="#e0523a"/><circle cx="67" cy="74" r="5" fill="#e0523a"/>`,
+ (a,b,c)=>`<ellipse cx="26" cy="32" rx="18" ry="8" fill="#fff"/><ellipse cx="96" cy="22" rx="16" ry="7" fill="#fff"/><path d="M0 112q60-28 120 0v22H0z" fill="#3fa35c"/><path d="M26 104q-4-54 34-56 38 2 34 56-34 16-68 0z" fill="#ffcf4a"/><path d="M60 48q38 2 34 56-10 6-24 8 14-36-10-64" fill="#f5a52f"/><path d="M40 54l-8-20 18 12zM80 54l8-20-18 12z" fill="#ffcf4a"/><circle cx="48" cy="74" r="9" fill="#fff"/><circle cx="73" cy="74" r="9" fill="#fff"/><circle cx="50" cy="75" r="4.500" fill="${c}"/><circle cx="71" cy="75" r="4.500" fill="${c}"/><path d="M48 90q12 14 25 0z" fill="#a8283e"/>`,
+ (a,b,c)=>`<path d="M20 0L60 122 0 122zM100 0L60 122h60z" fill="#ffe3f5" opacity=".35"/><ellipse cx="60" cy="118" rx="46" ry="8" fill="${c}"/><path d="M57 60h6v56h-6z" fill="#e9e2ef"/><path d="M44 30q16-16 32 0v20q-16 20-32 0z" fill="#2a1838"/><path d="M44 30q16-16 32 0v6H44zM44 42h32" fill="#cfc4dc" stroke="#cfc4dc" stroke-width="3"/><path d="M22 84V58l14-4v26" stroke="#fff" stroke-width="3" fill="none"/><circle cx="18" cy="85" r="5" fill="#fff"/><circle cx="32" cy="81" r="5" fill="#fff"/><path d="M96 78V50" stroke="#ffe066" stroke-width="3"/><circle cx="92" cy="79" r="5" fill="#ffe066"/><path d="M96 50q10 4 8 14" stroke="#ffe066" stroke-width="3" fill="none"/>`];
+function wrap(t,n){const o=[''];for(const w of t.split(' ')){const l=o[o.length-1];if(l&&(l+' '+w).length>n)o.push(w);else o[o.length-1]=l?l+' '+w:w}return o}
+function poster(f,text=true){const[a,b,c]=PAL[f.g],id='g'+f.id+(text?'':'n'),L=wrap(f.t,14),z=L.length>2?12:14;
+ return`<svg class="po" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 176" width="120" height="176" role="img" aria-label="${esc(f.t)}, ${M.GENRES[f.g]} poster"><defs><linearGradient id="${id}" x2="0" y2="1"><stop stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient><clipPath id="c${id}"><path d="M0 0h120v124H0z"/></clipPath></defs><path d="M0 0h120v176H0z" fill="${c}"/><path d="M0 0h120v124H0z" fill="url(#${id})"/><g clip-path="url(#c${id})"><g ${f.id%2?'transform="translate(120 0) scale(-1 1)"':''}>${ART[f.g](a,b,c)}</g></g>${text?L.map((l,i)=>`<text x="60" y="${150-(L.length-1)*z*.55+i*(z+1)}" text-anchor="middle" fill="#fff" font-family="Limelight,Georgia,serif" font-size="${z}" ${l.length>15?'textLength="112" lengthAdjust="spacingAndGlyphs"':''}>${esc(l)}</text>`).join(''):''}</svg>`}
+/* ---- helpers ---- */
+const mine=()=>M.own(S,0),film=id=>S.films[id],st=i=>S.st[i];
+const crit=f=>{if(!M.unreleased(f))return`Critics <strong>${Math.round(f.C)}</strong>`;if(S.ev===4&&S.phase!=='draft'&&f.date===S.week+1&&f.C!==undefined)return`Critics <strong>${Math.round(f.C)}</strong> (leaked)`;const d=M.CLS[f.k].sd;return`Critics likely <strong>${Math.round(f.mu-d)}–${Math.round(Math.min(98,f.mu+d))}</strong>`};
+const head=f=>`${poster(f)}<h3>${esc(f.t)}</h3><p>${M.CLS[f.k].name}, ${M.GENRES[f.g]}</p>`;
+const dot=i=>`<i class="dot" style="background:${st(i).col}"></i>`;
+const B=(a,v,l,c='',dis=false)=>`<button data-a="${a}" data-v="${v}" class="${c}" ${dis?'disabled':''}>${l}</button>`;
+function toast(t){$('#toast').textContent=t||'';clearTimeout(toast.t);toast.t=setTimeout(()=>$('#toast').textContent='',5000)}
+function tableHtml(){const T=M.table(S);return`<table><tr><th>Studio</th><th>Net Worth</th><th>Duels won</th><th>Points</th></tr>${T.map((x,i)=>`<tr class="${x.s.id?'':'me'}"><td>${i+1}. ${dot(x.s.id)}${esc(x.s.name)}</td><td>${F(x.nw)}</td><td>${x.s.w}</td><td>${x.s.pts}</td></tr>`).join('')}</table>`}
+function opp(fx=S.fix){const p=fx.find(x=>x.includes(0));return p[0]===0?p[1]:p[0]}
+/* ---- screens ---- */
+function startView(){const demo=[{id:900,g:4,t:'Slightly Illegal Bakery'},{id:902,g:1,t:'Helium Colony'},{id:904,g:2,t:'Crooked Lullaby'}];
+ return`<div class="stage" style="padding-block:3vh"><div class="screen hero"><div><h1>Box-office mogul</h1><p style="margin-top:12px">Draft a slate of films with 10M Demo Coins. Then outdate, outbid and outsmart seven rival studios over ten weekends.</p>
+ <label class="field">Studio name<input id="nm" maxlength="24" value="Red Velvet Pictures"></label><label class="field">Season code<input id="sd" maxlength="16" value="${Math.random().toString(36).slice(2,8).toUpperCase()}"></label><p class="note" style="margin-top:4px">The same code gives a friend the same films, critics and events.</p>
+ <div class="bar">${solo?B('cont','','Continue solo season','go'):''}${B('start','',solo?'New solo season':'Play solo',solo?'':'go')}${B('rules','','How to play')}</div></div><div class="fan">${demo.map(f=>poster(f)).join('')}</div></div></div>${leaguesHtml()}`}
+function draftView(){const me=st(0),n=mine().length;let L=S.films.filter(f=>f.o===null&&(!flt.k||f.k===flt.k)&&(flt.g===''||f.g==flt.g));
+ L.sort({P:(a,b)=>b.P-a.P,c:(a,b)=>a.cost-b.cost,m:(a,b)=>b.mu-a.mu,v:(a,b)=>b.P/b.cost/M.CLS[b.k].pj-a.P/a.cost/M.CLS[a.k].pj}[flt.s]);
+ if(S.multi)return wishView(L);const rec=S.picks.slice(-7).reverse();
+ return`<div class="stage"><div class="val"></div><div class="screen"><h1 style="font-size:34px">Draft round ${Math.floor(S.turn/8)+1} of 8</h1><p style="margin-top:8px">You have ${F(me.cash)} left and ${n} ${n===1?'film':'films'}. Keep at least 1.2M for releases, overhead and a Blitz.</p>${n?`<div class="slate">${mine().map(f=>poster(f)).join('')}</div>`:''}
+ <div class="bar">${n?B('endDraft','','Finish draft with '+n+(n===1?' film':' films')):''}</div></div></div>
+ <div class="in"><section><h2>Available films</h2><div class="bar">${[['','All'],['B','Blockbusters'],['I','Indies'],['S','Sleepers']].map(([k,l])=>B('fk',k,l,flt.k===k?'on':'')).join('')}
+ <select id="fg" data-c="fg" aria-label="Genre"><option value="">Every genre</option>${M.GENRES.map((g,i)=>`<option value="${i}" ${flt.g!==''&&flt.g==i?'selected':''}>${g}</option>`).join('')}</select><select id="fs" data-c="fs" aria-label="Sort">${[['P','Biggest opening'],['v','Best opening for the price'],['m','Best critics outlook'],['c','Cheapest']].map(([v,l])=>`<option value="${v}" ${flt.s===v?'selected':''}>${l}</option>`).join('')}</select></div>
+ <div class="grid">${L.map(f=>`<div class="film">${head(f)}<p>Projected opening <strong>${F(f.P)}</strong></p><p>${crit(f)}</p><div class="ctl">${B('draft',f.id,'Draft for '+F(f.cost),'go',f.cost>me.cash)}</div></div>`).join('')||'<p>No films match these filters.</p>'}</div></section>
+ ${rec.length?`<section><h2>Latest picks</h2><ul>${rec.map(([i,id])=>`<li>${dot(i)}${esc(st(i).name)} took ${esc(film(id).t)} (${M.GENRES[film(id).g]}, ${F(film(id).cost)})</li>`).join('')}</ul></section>`:''}</div>`}
+function weekStage(){const e=M.EVENTS[S.ev],o=opp(),T=S.evT!==null?film(S.evT):null,best=i=>{const c=M.own(S,i).filter(f=>M.inTheaters(S,f)||M.unreleased(f)&&(i===0||S.week>1)&&f.date===S.week).sort((a,b)=>b.P-a.P)[0];return c?poster(c):''};
+ const nx=S.week<10&&S.deck[S.week]===3;
+ return`<div class="stage"><div class="val"></div><div class="screen"><h1 style="font-size:34px">Week ${S.week}: ${S.phase==='trade'?'trading floor':'release plan'}</h1><div class="ev"><b>${e[0]}</b><br>${e[1]}${T?` <strong>Affected: ${esc(T.t)} (${T.o===null?'sold':esc(st(T.o).name)})</strong>`:''}</div>${nx?'<p style="margin-top:8px"><strong>Next week is the Holiday Weekend Boost: +30% for every film in theaters.</strong></p>':''}
+ <div class="duel"><div>${best(0)}<h3>${esc(st(0).name)}</h3></div><div class="vs">vs</div><div>${best(o)}<h3>${esc(st(o).name)}</h3></div></div><p class="note" style="text-align:center;margin:10px auto 0">${S.week>7?'Rivalry week. ':''}This week's duel pays the winner 200K.</p></div></div>`}
+function filmCard(f){const P=S.phase==='plan',u=M.unreleased(f),w=S.week;let h=`<div class="film">${head(f)}`;
+ if(u){const fixd=w>1&&f.date!==null&&f.date<=w+1,isC=S.plan.ctr&&S.plan.ctr.film===f.id,now=f.date===w||isC;
+  h+=`<p>Projected <strong>${F(f.P)}</strong></p><p>${crit(f)}</p><div class="ctl">`;
+  if(P){h+=isC?`<p><strong>Opens this week as Counter-Programming</strong></p>`:fixd?`<p><strong>Opens week ${f.date}</strong> (public)</p>`:`<select id="d${f.id}" data-c="date" data-v="${f.id}" aria-label="Release week"><option value="">No date</option>${Array.from({length:10},(_,i)=>i+1).filter(x=>w===1||x>=w+2).map(x=>`<option value="${x}" ${f.date===x?'selected':''}>Opens week ${x}</option>`).join('')}</select>`;
+   h+=`<select id="r${f.id}" data-c="dir" data-v="${f.id}" aria-label="Director"><option value="">No star director</option>${Object.entries(M.DIRS).map(([k,d])=>`<option value="${k}" ${f.dir===k?'selected':''}>${d.name}: ${d.txt}, ${F(d.fee)}</option>`).join('')}</select><label><input type="checkbox" id="i${f.id}" data-c="ins" data-v="${f.id}" ${f.ins?'checked':''}>Flop insurance, ${F(M.insCost(f))}</label>`;
+   if(now)h+=B('blitz',f.id,f.bz?'Blitz booked: '+F(M.bzCost(S,0,f)):'Blitz 2x for '+F(st(0).blitz<3?M.bzCost(S,0,f):0),f.bz?'on':'',st(0).blitz>=3)}
+  else{h+=`<label><input type="checkbox" id="p${f.id}" data-c="prot" data-v="${f.id}" ${f.prot?'checked':''}>Protect from poaching</label>`;
+   if(S.ev===9&&f.k!=='B'&&!S.sold)h+=B('bank',f.id,'Sell to bank for '+F(1.6*f.cost))}
+  h+='</div>'}
+ else{const a=S.done-f.opened;h+=`<p>${crit(f)}, week 2+ hold ${Math.round(f.hold*100)}%</p><p>${a<3?'In theaters, week '+(a+2)+' of 4':a<7?'On streaming':'Run finished'}</p><p>Theatrical total <strong>${F(f.cum)}</strong></p><p>Still to earn about <strong>${F(M.remaining(S,f))}</strong></p>`}
+ return h+'</div>'}
+function slate(){const fs=mine().sort((a,b)=>(M.unreleased(b)-M.unreleased(a))||((a.date||99)-(b.date||99)));const un=fs.filter(f=>M.unreleased(f)&&!f.date).length;
+ return`<section><h2>Your slate</h2><p class="note">${M.slots(S,0)} of 8 slots in use.${un&&S.week<10?` ${un} ${un===1?'film has':'films have'} no release date and will earn nothing until dated.`:''}</p><div class="grid">${fs.map(filmCard).join('')||'<p>You own no films. Bid at the market or poach one.</p>'}</div></section>`}
+function offers(){const L=M.offersFor(S,0);return L.length?`<section><h2>Offers for your films</h2>${S.phase==='plan'?'<p class="note">Your answer takes effect after this weekend. Change it any time before you finish.</p>':''}<div class="grid">${L.map(b=>{const f=film(b.film),v=b.price||M.book(S,f)*b.pct;return`<div class="film">${head(f)}<p>${esc(st(b.from).name)} bids <strong>${F(v)}</strong>, ${Math.round(b.pct*100)}% of what you paid.</p><p>Refusing costs you ${F(v*.05)}.</p><div class="ctl">${B('sell',b.film,b.yes===true?'Selling':'Sell',b.yes===true?'on':'go')}${B('refuse',b.film,b.yes===false?'Refusing':'Refuse',b.yes===false?'on':'')}</div></div>`}).join('')}</div></section>`:''}
+const news=()=>S.news.length?`<section><h2>Trade news</h2><ul>${S.news.map(n=>`<li>${esc(n.t||n)}</li>`).join('')}</ul></section>`:'';
+function tradeView(){const pl=S.plan,can=S.films.filter(f=>M.canPoach(S,f));let pf=pl.poach&&film(pl.poach.film);
+ return weekStage()+`<div class="in">${news()}${offers()}
+ ${S.market.length?`<section><h2>New films at auction</h2><p class="note">Sealed bids. The highest bid wins; the minimum is the list price. New films can open from week ${S.week+2} at the earliest.</p><div class="grid">${S.market.map(f=>`<div class="film">${head(f)}<p>Projected <strong>${F(f.P)}</strong></p><p>${crit(f)}</p><div class="ctl"><label>Bid, in thousands (min ${Math.round(f.cost*1000)})<input type="number" inputmode="numeric" id="b${f.id}" data-c="bid" data-v="${f.id}" min="${Math.round(f.cost*1000)}" step="10" value="${pl.bids[f.id]?Math.round(pl.bids[f.id]*1000):''}"></label></div></div>`).join('')}</div></section>`:''}
+ <section><h2>Poach a rival's film</h2><p class="note">One sealed bid a week. If the owner refuses, you lose 5% of the bid. You can deal with each studio once per season, and protected films are not listed.</p><div class="bar"><select id="pf" data-c="pf" aria-label="Film to poach"><option value="">No bid this week</option>${S.st.slice(1).map(s=>{const c=can.filter(f=>f.o===s.id);return c.length?`<optgroup label="${esc(s.name)}">${c.map(f=>`<option value="${f.id}" ${pf===f?'selected':''}>${esc(f.t)}: ${M.GENRES[f.g]}, ${M.CLS[f.k].name}, book ${F(M.book(S,f))}</option>`).join('')}</optgroup>`:''}).join('')}</select>
+ ${pf?`<select id="pp" data-c="pp" aria-label="Bid size">${[1.25,1.35,1.5,1.6,1.7,1.85,2].map(p=>`<option value="${p}" ${pl.poach.pct===p?'selected':''}>${Math.round(p*100)}% of book: ${F(M.book(S,pf)*p)}</option>`).join('')}</select>`:''}</div>${pf?`<div class="grid"><div class="film">${head(pf)}<p>${M.unreleased(pf)?'Projected <strong>'+F(pf.P)+'</strong>':'Already in theaters'}</p><p>${crit(pf)}</p></div></div>`:''}</section>
+ ${slate()}<section class="two"><div><h2>League table</h2><p class="note">Unreleased films count at the price paid until the season ends.</p>${tableHtml()}</div><div><h2>Standing order</h2><p class="note">Offers you leave unanswered are refused, unless they reach this level.</p><div class="bar"><select id="so" data-c="so" aria-label="Automatic sale level">${[[0,'Always refuse'],[1.3,'Sell at 130% or more'],[1.45,'Sell at 145% or more'],[1.6,'Sell at 160% or more']].map(([v,l])=>`<option value="${v}" ${S.stand==v?'selected':''}>${l}</option>`).join('')}</select></div></div></section></div>`}
+function planView(){const w=S.week,cal=S.films.filter(f=>f.o!==null&&f.o!==0&&M.unreleased(f)&&(f.date===w||f.date===w+1)).sort((a,b)=>a.date-b.date||b.P-a.P),scand=S.ev===1&&S.evT!==null&&film(S.evT).o===0;
+ const cand=t=>mine().filter(f=>M.unreleased(f)&&(f.date===w||f.date===null||f.date>w+1)&&M.targets(S,0,f).includes(t));
+ return weekStage()+`<div class="in">${news()}${offers()}${scand?`<section><h2>Scandal at your studio</h2><div class="bar">${B('pr','',S.plan.pr?'150K payment booked':'Pay 150K to bury the story',S.plan.pr?'on':'')}</div></section>`:''}${slate()}
+ <section><h2>Rival releases</h2><p class="note">${w===1?'Week 1 openings are sealed. From next week you will see rivals’ dates two weeks ahead.':`You have used ${st(0).ctr} of 3 Counter-Programming moves. To use one, you need a film in the target's rival genre that isn't locked to next week.`}</p>${w>1?`<div class="grid">${cal.map(f=>{const c=f.date===w?cand(f):[],on=S.plan.ctr&&S.plan.ctr.target===f.id;return`<div class="film">${head(f)}<p>${dot(f.o)}${esc(st(f.o).name)}, <strong>week ${f.date}</strong></p><p>Projected <strong>${F(f.P)}</strong></p><p>${crit(f)}</p><div class="ctl">${on?B('unctr','','Cancel counter','on'):c.map(m=>B('ctr',m.id+','+f.id,'Counter with '+esc(m.t)+', 150K')).join('')}</div></div>`}).join('')||'<p>No rival openings this week or next.</p>'}</div>`:''}</section>
+ <section><h2>League table</h2>${tableHtml()}</section></div>`}
+function recap(){const r=S.res,fin=ph()==='final',T=M.table(S),rk=T.findIndex(x=>x.s.id===0)+1,ord=['','1st','2nd','3rd','4th','5th','6th','7th','8th'][rk];
+ const my=r.lines.filter(l=>l.o===0).sort((a,b)=>b.v-a.v),ht=r.ctr.find(c=>c.i===0&&!c.back),op=my.filter(l=>l.a===0).map(l=>film(l.id)),fl=op.find(f=>f.flop);
+ if(fin){const f=mine().filter(f=>!M.unreleased(f)).sort((a,b)=>b.cum-a.cum)[0],worst=mine().filter(f=>!M.unreleased(f)).sort((a,b)=>a.rev-a.paid-b.rev+b.paid)[0];
+  return{tag:'Season wrapped',big:ord+' of 8',sub:F(T[rk-1].nw)+' Net Worth',f,lines:[f?'Biggest hit: '+f.t+', '+F(f.cum):'No films released',worst?'Worst bet: '+worst.t:'',st(0).w+' duels won, '+st(0).awards+' awards']}}
+ if(ht)return{tag:'The heist',big:F(ht.v)+' siphoned',sub:'from '+st(film(ht.target).o).name,f:film(ht.film),lines:[film(ht.film).t,'stole the weekend from',film(ht.target).t]};
+ if(fl)return{tag:'Flop of the week',big:F(fl.open),sub:'on a projected '+F(fl.P),f:fl,lines:[fl.t,'Critics gave it '+Math.round(fl.C),'A future cult classic']};
+ if(op[0]){const f=op[0];return{tag:'Opening night',big:F(f.open),sub:'opening weekend, week '+r.w,f,lines:[f.t,'Critics gave it '+Math.round(f.C),f.brk?'Breakout hit of the festival':ord+' in the league']}}
+ return{tag:'Week '+r.w,big:F(r.gross[0]),sub:'weekend gross',f:my[0]?film(my[0].id):null,lines:[my[0]?'Led by '+film(my[0].id).t:'No films in theaters',ord+' in the league','']}}
+const recapText=c=>`${c.tag}: ${c.big} ${c.sub}. ${c.lines.filter(Boolean).join('. ')}.\n${st(0).name} in Box-office mogul. ${net?'League '+S.seed+'.':'Beat my slate with season code '+S.seed+'.'}`;
+async function drawCard(){const cv=$('#card');if(!cv)return;const c=recap(),x=cv.getContext('2d');try{await document.fonts.load('60px Limelight');await document.fonts.load('800 40px Figtree')}catch(e){}
+ x.fillStyle='#7d0c22';x.fillRect(0,0,1080,1350);for(let i=0;i<1080;i+=54){x.fillStyle=i%108?'#8f1229':'#6b081b';x.fillRect(i,0,54,1350)}x.fillStyle='#fffaf8';x.fillRect(70,70,940,1210);
+ x.textAlign='center';const t=(s,y,z,f,col)=>{x.fillStyle=col;x.font=`${z}px ${f}`;while(x.measureText(s).width>860&&z>20)x.font=`${--z}px ${f}`;x.fillText(s,540,y)};const H='Limelight,Georgia,serif',G='Figtree,sans-serif';
+ t(c.tag,170,58,H,'#7d0c22');const done=()=>{t(c.big,880,104,H,'#2b0710');t(c.sub,940,40,G,'#7a4a52');c.lines.forEach((l,i)=>t(l,1020+i*54,42,G,'#2b0710'));t(st(0).name+(net?' · league ':' · season code ')+S.seed,1235,34,G,'#007f79')};
+ if(c.f){const im=new Image();im.onload=()=>{x.drawImage(im,360,215,360,528);done()};im.onerror=done;im.src='data:image/svg+xml,'+encodeURIComponent(poster(c.f).replace('width="120" height="176"','width="360" height="528"'))}else done()}
+const cardHtml=()=>`<div><h2>Studio Recap card</h2><canvas id="card" width="1080" height="1350" role="img" aria-label="${esc(recapText(recap()))}"></canvas><div class="bar">${B('copy','','Copy as text','go')}${dl?B('save','','Save image'):''}</div></div>`;
+function resultsView(){const r=S.res,o=opp(r.fix),won=r.win.includes(0),bp=i=>{const l=r.lines.filter(l=>l.o===i).sort((a,b)=>b.v-a.v)[0];return l?poster(film(l.id)):''},my=r.lines.filter(l=>l.o===0).sort((a,b)=>b.v-a.v),op=r.prem.map(film).filter(f=>f.o!==null).sort((a,b)=>b.open-a.open).slice(0,6);
+ return`<div class="stage ${animate?'open':''}"><div class="val"></div><div class="screen"><h1 style="font-size:36px">${won?'You won the weekend':'You lost the weekend'}</h1><p style="margin-top:6px">${won?'The 200K duel prize is yours.':esc(st(o).name)+' takes the 200K duel prize.'}</p><div class="duel">${[0,o].map(i=>`<div>${bp(i)}<h3>${esc(st(i).name)}</h3><div class="num">${r.score[i].toFixed(1)}</div><p class="note">${F(r.gross[i])} gross, critics ${Math.round(r.top[i])}</p></div>`).join('<div class="vs">vs</div>')}</div></div></div>
+ <div class="in"><div class="two"><section><h2>Your weekend</h2>${my.length?`<table><tr><th>Film</th><th>Critics</th><th>Gross</th></tr>${my.map(l=>{const f=film(l.id);return`<tr><td>${esc(f.t)}${l.a===0?` <span class="${f.flop?'dn':'up'}">${f.flop?'Flop':f.brk?'Breakout':'New'}</span>`:''}</td><td>${Math.round(f.C)}</td><td>${F(l.v)}</td></tr>`}).join('')}</table>`:'<p>You had nothing in theaters.</p>'}${r.stream[0]?`<p style="margin-top:10px">Streaming paid <strong>${F(r.stream[0])}</strong>.</p>`:''}
+ <h2 style="margin-top:28px">Top openings</h2>${op.length?`<table><tr><th>Film</th><th>Critics</th><th>Opening</th></tr>${op.map(f=>`<tr class="${f.o?'':'me'}"><td>${dot(f.o)}${esc(f.t)}${f.bz?' (Blitz)':''}</td><td>${Math.round(f.C)}</td><td>${F(f.open)}</td></tr>`).join('')}</table>`:'<p>No premieres this week.</p>'}
+ ${r.notes.length?`<h2 style="margin-top:28px">Industry wire</h2><ul>${r.notes.map(n=>`<li>${esc(n)}</li>`).join('')}</ul>`:''}</section><section>${cardHtml()}</section></div><section><h2>League table</h2>${tableHtml()}</section></div>`}
+function finalView(){const T=M.table(S),rk=T.findIndex(x=>x.s.id===0)+1,sh=[...S.st].sort((a,b)=>b.pts-a.pts||worth2(b)-worth2(a))[0];
+ return`<div class="stage ${animate?'open':''}"><div class="val"></div><div class="screen" style="text-align:center"><h1 style="font-size:clamp(34px,6vw,52px)">${rk===1?'You are the box-office mogul':esc(T[0].s.name)+' wins the season'}</h1><p style="margin-top:10px">You finished ${rk} of 8 with ${F(T[rk-1].nw)}. ${sh.id?esc(sh.name)+' takes':'You take'} the Duel Shield with ${sh.pts} points.</p>
+ <div class="grid" style="text-align:left">${S.awards.map(([n,id,v])=>`<div class="film" style="background:var(--blush)">${poster(film(id))}<h3>${n}</h3><p>${esc(film(id).t)}</p><p>${dot(film(id).o)}${esc(st(film(id).o).name)}</p><p><strong>${F(v)}</strong></p></div>`).join('')}</div></div></div>
+ <div class="in"><div class="two"><section><h2>Final standings</h2>${tableHtml()}<h2 style="margin-top:28px">Your films</h2><table><tr><th>Film</th><th>Critics</th><th>Paid</th><th>Earned</th></tr>${mine().sort((a,b)=>b.rev-a.rev).map(f=>`<tr><td>${esc(f.t)}</td><td>${M.unreleased(f)?'–':Math.round(f.C)}</td><td>${F(f.paid)}</td><td>${F(f.rev)}</td></tr>`).join('')}</table><p class="note" style="margin-top:8px">Earned is after release, director, insurance and Blitz costs.</p></section><section>${cardHtml()}</section></div></div>`}
+const worth2=s=>M.worth(S,s.id,true);
+function footView(){if(!S)return'';if(net)return netFoot();if(S.phase==='draft')return'';let p='',b='';
+ if(S.phase==='trade'){const pl=S.plan;let c=Object.values(pl.bids).reduce((a,x)=>a+x,0);if(pl.poach)c+=M.book(S,film(pl.poach.film))*pl.poach.pct;p=c?'Bids at stake: '+F(c):'No bids placed';b=B('trades','','Close trading','go')}
+ if(S.phase==='plan'){const x=M.bill(S);p=`Cost this week: ${F(x.total)}`;b=(st(0).cash<1.5&&!st(0).loan?B('loan','','Borrow 1M'):'')+B('lock','','Lock week '+S.week,'go')}
+ if(S.phase==='results'){p='Week '+S.week+' is complete';b=B('next','',S.week===10?'Awards night':'Start week '+(S.week+1),'go')}
+ if(S.phase==='final'){p='Season complete';b=B('new','','New season','go')}
+ return`<div class="foot"><div class="in"><p>${p}</p><div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end">${b}</div></div></div>`}
+function render(top){const id=document.activeElement&&document.activeElement.id;
+ $('#top').innerHTML=!S?'':`<div class="in"><b>Box-office mogul</b>${S.phase==='draft'?'':`<span>Week<i>${ph()==='results'?S.res.w:S.week}/10</i></span>`}<span>Cash<i>${F(st(0).cash)}</i></span>${S.phase==='draft'?'':`<span>Worth<i>${F(M.worth(S,0,S.phase==='final'))}</i></span><span>Rank<i>${M.table(S).findIndex(x=>x.s.id===0)+1}</i></span>`}<span class="acts" style="display:flex;gap:6px">${B('rules','','Rules')}${net?B('home','','Home'):B('leagues','','Leagues')+B('new','','New')}</span></div>`;
+ const P=S&&ph(),box=$('#app'),op=document.activeElement,keep=op&&op.type==='number'?op.value:null;box.innerHTML=net&&!S?lobbyView():!S?startView():{draft:draftView,trade:tradeView,plan:planView,results:resultsView,final:finalView}[P]();
+ box.inert=!!(net&&S&&me().ready&&(P==='draft'||P==='trade'||P==='plan'));strip();
+ $('#foot').innerHTML=footView();animate=false;drawCardSafe();if(top)scrollTo(0,0);else if(id){const e=document.getElementById(id);if(e){if(keep!==null&&e.type==='number')e.value=keep;e.focus({preventScroll:true})}}}
+function drawCardSafe(){if($('#card'))drawCard().catch(()=>{})}
+function save(){if(net)return;try{S?localStorage.setItem(KEY,JSON.stringify(S)):localStorage.removeItem(KEY)}catch(e){}}
+function done(err,top){toast(err);save();render(top&&!err)}
+const A={
+ start(){solo=null;S=M.newGame({name:$('#nm').value.trim()||'Your studio',seed:$('#sd').value.trim().toUpperCase()||'PREMIERE'});done(0,1)},
+ rules(){$('#rules').showModal()},new(){S&&S.phase!=='final'?$('#fresh').showModal():(S=null,done(0,1),loadLobbies())},
+ fk(v){flt.k=v;render()},draft(v){const e=M.draft(S,+v);done(e,S.phase!=='draft');if(!e&&S.phase!=='draft')toast('The draft is over. Your films have suggested dates you can change.')},
+ endDraft(){done(M.endDraft(S),1)},
+ sell(v){mv('answer',{film:+v,yes:true})},refuse(v){mv('answer',{film:+v,yes:false})},bank(v){mv('bank',{film:+v})},
+ trades(){done(M.closeTrades(S),1)},loan(){mv('loan',{})},pr(){mv('pr',{on:!S.plan.pr})},
+ blitz(v){mv('blitz',{film:+v,on:!film(+v).bz})},
+ ctr(v){const[a,b]=v.split(',').map(Number);mv('ctr',{film:a,target:b})},unctr(){mv('ctr',{film:null})},
+ lock(){const e=M.lock(S);animate=!e;done(e,1)},next(){M.next(S);animate=S.phase==='final';done(0,1)},
+ async copy(){try{await navigator.clipboard.writeText(recapText(recap()));toast('Recap copied.')}catch(e){toast('Copying was blocked here. You can screenshot the card instead.')}},
+ save(){$('#card').toBlob(async b=>{try{await dl.save({filename:'studio-recap.png',data:b})}catch(e){toast('The image was not saved.')}},'image/png')}};
+const C={
+ fg(v,x){flt.g=x;render()},fs(v,x){flt.s=x;render()},date(v,x){mv('date',{film:+v,v:x?+x:null})},dir(v,x){mv('dir',{film:+v,v:x})},
+ ins(v,x,e){mv('ins',{film:+v,on:e.checked})},prot(v,x,e){mv('prot',{film:+v,on:e.checked})},bid(v,x){mv('bid',{film:+v,v:x?+x/1000:0})},
+ pf(v,x){mv('poach',x?{film:+x,pct:1.5}:{film:null})},pp(v,x){mv('poach',{film:S.plan.poach.film,pct:+x})},so(v,x){mv('stand',{v:+x})}};
+/* ---- online leagues: the server owns the season; this page sends moves and draws what comes back ---- */
+const SITE='https://box-office-mogul.vercel.app',HOSTED=/\.vercel\.app$|^localhost$|^127\./.test(location.hostname),NK='box-office-mogul-leagues',SK='box-office-mogul-seen';
+const PN={party:'Party: 5 minutes a step',sprint:'Sprint: a week each day',classic:'Classic: a week each week'};
+const jget=k=>{try{return JSON.parse(localStorage.getItem(k))||{}}catch(e){return mem[k]||{}}},jput=(k,v)=>{mem[k]=v;try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+const sessions=()=>jget(NK),seen=()=>jget(SK),me=()=>net.view.seats.find(x=>x.me);
+let lobbies=null,queue=Promise.resolve(),busy=0,leftAt=0,form={name:'',code:''};
+async function api(b){let q;try{q=await fetch('/api/league',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(b)})}catch(e){throw Error('No connection to the league server.')}
+ const d=await q.json().catch(()=>({error:'The league server had a problem, try again.'}));if(!q.ok)throw Object.assign(Error(d.error||'Something went wrong.'),{status:q.status});return d}
+function apply(d,poll){if(!net||d.same||d.rev<net.rev)return;const was=S&&net.view.season+ph()+S.week,old=net.rev;net.rev=d.rev;net.view=d.view;leftAt=Date.now()+(d.view.left??0);S=d.view.S||null;const now=S&&net.view.season+ph()+S.week;
+ if(was!==now){animate=S&&(ph()==='results'||ph()==='final');$('#quit').open&&$('#quit').close();render(true)}
+ else if(!poll||old!==d.rev){const t=document.activeElement;poll&&t&&/SELECT|INPUT/.test(t.tagName)&&$('#app').contains(t)?strip():render()}}
+/* Choices show at once and are sent in order, so quick taps are never lost. */
+const LOCAL=/^(date|dir|ins|prot|bid|poach|stand|pr|blitz|ctr|wish)$/;
+function mv(op,m){if(!net)return done(M.move(S,0,op,m));
+ if(LOCAL.test(op)||op==='answer'&&S.phase==='plan'){const e=M.move(S,0,op,m);toast(e);render();if(e)return}
+ send({op,m})}
+function send(b){const n=net,w={season:n.view.season,week:S&&S.week,phase:S&&S.phase};busy++;queue=queue.then(async()=>{try{const d=await api({...w,...b,code:n.code,token:n.token});if(d.left){forget(n.code);goHome();toast('You left the league.')}else if(net===n){n.hold=d;if(busy===1)apply(d)}}
+  catch(e){toast(e.message);if(net===n){if(e.status===403||e.status===404){forget(n.code);goHome();toast(e.message)}else try{const d=await api({op:'poll',code:n.code,token:n.token});n.rev=0;if(busy===1)apply(d)}catch(x){}}}finally{busy--}});return queue}
+const forget=c=>{const x=sessions();delete x[c];jput(NK,x)};
+function goHome(){if(!net)return;net=null;S=null;if(location.hash)history.replaceState(null,'',location.pathname);render(true);loadLobbies()}
+function enter(code,token,name,d){const x=sessions();x[code]={token,name,at:Date.now()};jput(NK,x);if(!net&&S)solo=S;S=null;net={code,token,key:code+'-',rev:0,view:d.view};apply(d);render(true)}
+async function resume(c){const x=sessions()[c];if(!x)return;try{enter(c,x.token,x.name,await api({op:'poll',code:c,token:x.token}))}catch(e){if(e.status===403||e.status===404)forget(c);toast(e.message);render()}}
+async function loadLobbies(){if(!HOSTED||net)return;try{lobbies=(await api({op:'list'})).leagues}catch(e){lobbies=e.message}const l=$('#lob');if(l)l.innerHTML=lobHtml()}
+const lobHtml=()=>lobbies===null?'<p class="note">Looking for open leagues.</p>':typeof lobbies==='string'?`<p class="note">${esc(lobbies)}</p>`:lobbies.length?lobbies.map(l=>`<div class="row"><span><strong>${esc(l.host)}</strong><br><span class="note">${esc(l.n)} of 8 studios. ${PN[l.pace]||''}</span></span>${B('joinc',esc(l.code),'Join')}</div>`).join(''):'<p class="note">No open leagues right now. Create one and invite friends.</p>';
+function leaguesHtml(){if(!HOSTED)return`<div class="in"><section><h2>Online leagues</h2><p class="note" style="margin-top:8px">Play against friends on the public site: <a href="${SITE}" target="_blank" rel="noopener">${SITE.slice(8)}</a></p></section></div>`;
+ const L=Object.entries(sessions()).sort((a,b)=>b[1].at-a[1].at);
+ return`<div class="in"><section><h2>Online leagues</h2><p class="note">Up to 8 studios. Computers fill the empty seats, and all moves stay secret until everyone is done or time runs out.</p><div class="grid">
+ <div class="panel"><h3>Join with a code</h3><label class="field">League code<input id="lc" maxlength="6" autocapitalize="characters" autocomplete="off" value="${esc(form.code)}"></label><div class="bar">${B('join','','Join league','go')}</div></div>
+ <div class="panel"><h3>Create a league</h3><label class="field">Pace<select id="lp">${Object.entries(PN).map(([k,v])=>`<option value="${k}">${v}</option>`).join('')}</select></label><label class="field">Who can join<select id="lo"><option value="">Only people with the code</option><option value="1">Anyone</option></select></label><div class="bar">${B('create','','Create league','go')}</div></div>
+ <div class="panel"><h3>Open leagues</h3><div id="lob">${lobHtml()}</div></div></div></section>${L.length?`<section><h2>Your leagues</h2>${L.map(([c,x])=>`<div class="row"><span><strong>${esc(x.name)}</strong><br><span class="note">League ${esc(c)}</span></span>${B('resume',esc(c),'Open')}</div>`).join('')}</section>`:''}</div>`}
+function lobbyView(){const v=net.view;return`<div class="stage"><div class="val"></div><div class="screen" style="text-align:center"><p>Your league code</p><div class="code">${esc(v.code)}</div><p>${v.seats.length} of 8 studios are in. ${PN[v.pace]}.</p><div class="bar" style="justify-content:center">${v.host?B('startL','','Start the season','go'):''}${B('link','','Copy invite link')}</div>${v.host?'':'<p class="note" style="margin:12px auto 0">The host starts the season.</p>'}</div></div><div class="in"><section><h2>Studios</h2>${v.seats.map((x,i)=>`<div class="row"><strong>${esc(x.name)}${x.me?' (you)':''}</strong><span class="note">${i?'':'Host'}</span></div>`).join('')}${v.seats.length<8?`<p class="note" style="margin-top:10px">Computer studios will take the other ${8-v.seats.length} seats.</p>`:''}</section></div>`}
+const inviteLink=()=>location.origin+location.pathname+'#join-'+net.code;
+const clock=t=>{t=Math.max(0,Math.ceil(t/1000));const h=Math.floor(t/3600),m=Math.floor(t/60)%60;return h>=48?Math.floor(h/24)+' days':h?h+' h '+m+' min':m+':'+String(t%60).padStart(2,'0')};
+function strip(){$('#net').innerHTML=!net?'':`<div class="in"><strong>League ${esc(net.code)}</strong>${S?`<span>Time left <b id="clk">${clock(leftAt-Date.now())}</b></span>${net.view.seats.filter(x=>!x.bot).map(x=>`<span class="seat ${x.ready?'y':''}">${esc(x.name)}: ${x.ready?'done':x.away?'away, computer playing':'choosing'}</span>`).join('')}`:''}<span class="r">${S?B('link','','Copy link'):B('home','','Home')}${B('ask','','Leave')}</span></div>`}
+function netFoot(){if(!S)return'';const P=ph(),y=me().ready,n=net.view.seats.filter(x=>!x.bot&&!x.away&&!x.ready).length;let p='',b='';
+ if(P==='results'){p='Week '+S.res.w+' is complete';b=B('see','',S.phase==='final'?'Awards night':'On to week '+S.week,'go')}
+ else if(P==='final'){p=y?'Waiting for '+n+' more':'Season complete';b=y?B('ready','','Cancel rematch'):B('ready','1','Play again','go')}
+ else if(y){p=n?'Waiting for '+n+(n===1?' studio':' studios'):'Everyone is done';b=B('ready','','Change my moves')}
+ else{const pl=S.plan;p=P==='draft'?(S.wish[0].length+' films on your wishlist'):P==='trade'?'Your bids are sealed until everyone is done':'Cost this week: '+F(M.bill(S).total);
+  b=(P==='plan'&&st(0).cash<1.5&&!st(0).loan?B('loan','','Borrow 1M'):'')+B('ready','1',P==='draft'?'Submit wishlist':P==='trade'?'Finish trading':'Lock week '+S.week,'go')}
+ return`<div class="foot"><div class="in"><p>${p}</p><div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end">${b}</div></div></div>`}
+function wishView(L){const W=S.wish[0],cost=W.reduce((a,i)=>a+film(i).cost,0);
+ return`<div class="stage"><div class="val"></div><div class="screen"><h1 style="font-size:34px">Secret wishlist draft</h1><p style="margin-top:8px">Rank up to 30 films, favorites first. When everyone is done, a snake draft runs at once: each turn takes your highest film still free, up to 8 films, and keeps 1.2M back for costs. List extras in case others get there first.</p>
+ ${W.length?`<ol class="wish">${W.map((id,i)=>`<li><span>${i+1}. ${esc(film(id).t)} (${M.CLS[film(id).k].name}, ${F(film(id).cost)})</span><button data-a="up" data-v="${i}" aria-label="Move ${esc(film(id).t)} up" ${i?'':'disabled'}>↑</button><button data-a="wish" data-v="${id}" aria-label="Remove ${esc(film(id).t)}">×</button></li>`).join('')}</ol><p class="note">${W.length} films, ${F(cost)} in total. You have 10M to spend.</p>`:''}<div class="bar">${B('fill','',W.length?'Fill up for me':'Suggest a list for me')}</div></div></div>
+ <div class="in"><section><h2>Available films</h2><div class="bar">${[['','All'],['B','Blockbusters'],['I','Indies'],['S','Sleepers']].map(([k,l])=>B('fk',k,l,flt.k===k?'on':'')).join('')}<select id="fg" data-c="fg" aria-label="Genre"><option value="">Every genre</option>${M.GENRES.map((g,i)=>`<option value="${i}" ${flt.g!==''&&flt.g==i?'selected':''}>${g}</option>`).join('')}</select><select id="fs" data-c="fs" aria-label="Sort">${[['P','Biggest opening'],['v','Best opening for the price'],['m','Best critics outlook'],['c','Cheapest']].map(([v,l])=>`<option value="${v}" ${flt.s===v?'selected':''}>${l}</option>`).join('')}</select></div>
+ <div class="grid">${L.map(f=>{const k=W.indexOf(f.id);return`<div class="film">${head(f)}<p>Cost <strong>${F(f.cost)}</strong></p><p>Projected opening <strong>${F(f.P)}</strong></p><p>${crit(f)}</p><div class="ctl">${B('wish',f.id,k<0?'Add to wishlist':'Choice '+(k+1)+': remove',k<0?'':'on')}</div></div>`}).join('')}</div></section></div>`}
+Object.assign(A,{
+ leagues(){save();solo=S;S=null;render(true);loadLobbies()},cont(){S=solo;solo=null;render(true)},
+ home(){goHome()},ask(){$('#quit').showModal()},leave(){$('#quit').close();send({op:'leave'})},startL(){send({op:'start'})},
+ see(){const x=seen();x[net.key+net.view.season]=S.res.w;jput(SK,x);animate=ph()==='final';render(true)},
+ ready(v){send({op:'ready',v:!!v})},
+ wish(v){const id=+v,W=S.wish[0];mv('wish',{ids:W.includes(id)?W.filter(x=>x!==id):[...W,id]})},
+ up(v){const W=[...S.wish[0]],i=+v;[W[i-1],W[i]]=[W[i],W[i-1]];mv('wish',{ids:W})},
+ fill(){const W=[...S.wish[0]],val=f=>f.P/f.cost/M.CLS[f.k].pj+(f.mu-M.CLS[f.k].mu)*.012,by={};for(const k of'BIS')by[k]=S.films.filter(f=>f.k===k&&!W.includes(f.id)).sort((a,b)=>val(b)-val(a));for(const k of'BBBIIISSIISSSBIISSIBISISISIBIS'){if(W.length>=30)break;const f=by[k].shift();if(f)W.push(f.id)}mv('wish',{ids:W})},
+ async link(){try{await navigator.clipboard.writeText(inviteLink());toast('Invite link copied.')}catch(e){toast(inviteLink())}},
+ resume(v){resume(v)},joinc(v){form.code=v;joinNow(v)},join(){joinNow($('#lc').value)},
+ async create(){const name=$('#nm').value;try{const d=await api({op:'create',name,pace:$('#lp').value,open:!!$('#lo').value});enter(d.view.code,d.token,name,d)}catch(e){toast(e.message)}}});
+async function joinNow(c){c=c.toUpperCase().replace(/[^A-Z0-9]/g,'');if(sessions()[c])return resume(c);const name=$('#nm').value;try{const d=await api({op:'join',code:c,name});enter(c,d.token,name,d)}catch(e){toast(e.message)}}
+setInterval(()=>{const c=$('#clk');if(c)c.textContent=clock(leftAt-Date.now())},1000);
+let last=0;setInterval(async()=>{const n=net;if(!n||busy||document.hidden)return;const gap=n.view.pace==='party'||!S?3000:15000;if(Date.now()-last<gap)return;last=Date.now();try{const d=await api({op:'poll',code:n.code,token:n.token,rev:n.rev});if(net===n&&!busy)apply(d,true)}catch(e){if(e.status===403||e.status===404){if(net===n){forget(n.code);goHome();toast(e.message)}}}},1000);
+function invited(){const m=/^#join-([A-Za-z0-9]{6})$/.exec(location.hash);if(!m||!HOSTED)return false;const c=m[1].toUpperCase();if(net&&net.code===c)return true;if(sessions()[c]){resume(c);return true}form.code=c;if(net)goHome();if(S){solo=S;S=null}render();const e=$('#lc');if(e){e.scrollIntoView({block:'center'});toast('Check your studio name, then join league '+c+'.')}return true}
+addEventListener('hashchange',invited);
+document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(b&&!b.disabled)A[b.dataset.a](b.dataset.v)});
+document.addEventListener('change',e=>{const c=e.target.dataset.c;if(c)C[c](e.target.dataset.v,e.target.value,e.target)});
+$('#closeR').onclick=()=>$('#rules').close();$('#noQ').onclick=()=>$('#quit').close();$('#noN').onclick=()=>$('#fresh').close();$('#yesN').onclick=()=>{$('#fresh').close();S=null;done(0,1);loadLobbies()};
+const hot=window.claude&&window.claude.hot;if(hot&&hot.snapshot)hot.snapshot(()=>({S:S&&!net?S:solo}));
+const ok=x=>x&&x.v===1&&x.st&&x.films;
+function boot(d){if(d&&ok(d.S))S=d.S;else try{const x=JSON.parse(localStorage.getItem(KEY));if(ok(x))S=x}catch(e){}if(!invited()){render();if(!S)loadLobbies()}else loadLobbies()}
+hot&&hot.ready?hot.ready(boot):boot(hot&&hot.data);
+if(window.claude&&window.claude.use)window.claude.use('downloads').then(d=>{dl=d;if(d&&S&&(S.phase==='results'||S.phase==='final'))render()}).catch(()=>{});
+}</script></body></html>
